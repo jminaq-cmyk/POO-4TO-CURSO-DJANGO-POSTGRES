@@ -1,69 +1,77 @@
-# Guia De LAboratorio 01 y 02
+# Guías de Laboratorio 01, 02 y 03b
 
-# Integrantes del Grupo
+## Integrante
 
-- Jean Pierre Mina Quintero
-- Geovanna Mailyn Gracia Quiñonez
-- Fausto Valentino Reina Oleas
+- Geovanna Mailyn Gracia Quiñónez
 
-# Carrera
+## Carrera
 
 Ingeniería de Software
 
-# Semestre
+## Semestre
 
 Cuarto semestre
 
-# Descripción del Proyecto
+## Descripción del Proyecto
 
-Este proyecto fue desarrollado por el equipo de trabajo como parte de la asignatura Programación Orientada a Objetos.
+Este proyecto fue desarrollado como parte de la asignatura Programación Orientada a Objetos utilizando el framework Django bajo la arquitectura Modelo - Vista - Template (MVT).
 
-Durante las Guías de Laboratorio 01 y 02 se implementó un sistema utilizando Django bajo el patrón arquitectónico MVT (Modelo - Vista - Template), incorporando autenticación de usuarios, gestión de notas y conexión a una base de datos MySQL.
+A lo largo de las Guías de Laboratorio 01, 02 y 03b se implementó un sistema web que incluye la configuración del entorno de desarrollo, conexión con base de datos, autenticación de usuarios, gestión de notas y un módulo de seguridad con una interfaz gráfica profesional para el inicio de sesión.
 
-El proyecto permitió aplicar conceptos relacionados con el desarrollo web backend, configuración de entornos virtuales, manejo de bases de datos, autenticación de usuarios y desarrollo de aplicaciones web utilizando buenas prácticas de programación.
+El proyecto permitió aplicar conceptos relacionados con el desarrollo web backend, manejo de bases de datos, autenticación de usuarios, organización del código y aplicación de buenas prácticas de programación.
 
-# Tecnologías Utilizadas
+## Tecnologías Utilizadas
 
 - Python
 - Django
 - MySQL
-- phpMyAdmin
-- Visual Studio Code
-- GitHub
 - Bootstrap 5
+- HTML5
+- CSS3
+- JavaScript
+- Axios
+- Visual Studio Code
+- Git
+- GitHub
 
-# Actividades Realizadas por el Equipo
+## Actividades Realizadas
 
-# Guía de Laboratorio 01 – Configuración Base
+### Guía de Laboratorio 01 – Configuración Base
 
-Durante esta guía se realizaron las siguientes actividades:
-
-- Creación y activación del entorno virtual de Python.
+- Creación y activación del entorno virtual.
 - Instalación de Django.
-- Creación del proyecto Django.
-- Configuración de variables sensibles mediante archivo .env.
-- Configuración de la conexión con MySQL.
-- Creación de la base de datos ventas_db_local.
-- Ejecución de migraciones iniciales.
-- Creación de superusuario.
-- Verificación del funcionamiento del servidor Django.
-- Acceso al panel administrativo de Django.
+- Creación del proyecto.
+- Configuración del archivo `.env`.
+- Configuración de MySQL.
+- Ejecución de migraciones.
+- Creación del superusuario.
+- Verificación del servidor.
+- Acceso al panel administrativo.
 
-# Guía de Laboratorio 02 – Modelos, Vistas y Templates
+### Guía de Laboratorio 02 – Modelos, Vistas y Templates
 
-Durante esta guía se realizaron las siguientes actividades:
-
-- Creación de las aplicaciones accounts y core.
-- Implementación de un modelo de usuario personalizado.
-- Configuración de autenticación mediante registro, inicio y cierre de sesión.
-- Implementación del modelo Note para la gestión de notas.
-- Desarrollo del CRUD de notas.
+- Creación de las aplicaciones `accounts` y `core`.
+- Implementación del modelo de usuario personalizado.
+- Desarrollo del sistema de autenticación.
+- Implementación del modelo `Note`.
+- CRUD básico de notas.
 - Configuración de rutas y vistas.
-- Implementación de templates utilizando Bootstrap 5.
-- Validación del funcionamiento completo del sistema.
-- Verificación de la persistencia de datos en MySQL.
+- Desarrollo de templates con Bootstrap.
+- Verificación de persistencia en la base de datos.
 
-# Estructura General del Proyecto
+### Guía de Laboratorio 03b – Módulo de Seguridad
+
+- Implementación de un login con interfaz profesional.
+- Integración de Bootstrap 5.
+- Organización de archivos CSS y JavaScript.
+- Creación del servicio `AuthService`.
+- Implementación del cliente HTTP `ApiClient`.
+- Validación de credenciales.
+- Inicio y cierre de sesión.
+- Verificación de archivos estáticos mediante `findstatic`.
+- Integración del Dashboard con autenticación.
+
+## Estructura General del Proyecto
 
 backend/
 
@@ -87,5 +95,12 @@ backend/
 
 ## Evidencia de Funcionamiento
 
+### Servidor Django
+
 ![Servidor Django](servidor_django.png)
 
+## Autor
+
+**Geovanna Mailyn Gracia Quiñónez**
+
+Universidad Estatal de Milagro (UNEMI)

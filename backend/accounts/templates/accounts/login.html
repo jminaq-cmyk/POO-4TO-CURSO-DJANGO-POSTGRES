@@ -1,15 +1,119 @@
-{% extends "base.html" %}
-{% block title %}Iniciar sesión{% endblock %}
-{% block content %}
-<div class="row justify-content-center">
-  <div class="col-md-5">
-    <h2 class="mb-4">Iniciar sesión</h2>
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit" class="btn btn-primary w-100">Entrar</button>
-    </form>
-    <p class="mt-3 text-center">¿No tienes cuenta? <a href="{% url 'accounts:register' %}">Regístrate</a></p>
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Iniciar sesión — Sistema</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="{% static 'accounts/css/login.css' %}" rel="stylesheet">
+</head>
+<body>
+  <div class="container-fluid vh-100 overflow-hidden p-0">
+    <div class="row vh-100 g-0">
+
+      <div class="col-lg-7 d-none d-lg-flex flex-column align-items-center justify-content-center branding-col">
+        <div class="branding-content text-center text-white px-4">
+          <div class="branding-icon-box mb-4" aria-hidden="true">
+            <i class="bi bi-shield-lock display-3"></i>
+          </div>
+          <h2 class="fw-bold mb-3">Sistema de Gestión de Notas</h2>
+          <p class="lead mb-4 opacity-75">
+            Acceso seguro, interfaz profesional<br>
+            y autenticación de usuarios.
+          </p>
+          <div class="text-start d-inline-block">
+            <div class="feature-item"><i class="bi bi-check-circle-fill me-2"></i>Login profesional</div>
+            <div class="feature-item"><i class="bi bi-check-circle-fill me-2"></i>Validación con JavaScript</div>
+            <div class="feature-item"><i class="bi bi-check-circle-fill me-2"></i>Diseño Bootstrap 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-5 d-flex align-items-center justify-content-center login-form-col">
+        <div class="login-card">
+          <div class="text-center mb-4">
+            <div class="brand-icon mb-3" aria-hidden="true">
+              <i class="bi bi-person-lock fs-1"></i>
+            </div>
+            <h1 class="h3 fw-bold mb-1">Iniciar sesión</h1>
+            <p class="text-muted small">Ingrese sus credenciales para continuar</p>
+          </div>
+
+          <div id="loginError" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+
+          {% if login_error %}
+            <div class="alert alert-danger" role="alert">
+              {{ login_error }}
+            </div>
+          {% endif %}
+
+          <form id="loginForm" method="post" action="{% url 'accounts:login' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}" novalidate aria-label="Formulario de inicio de sesión">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label fw-semibold">Correo electrónico</label>
+              <div class="input-group">
+                <span class="input-group-text" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                <input type="email"
+                       id="loginEmail"
+                       name="username"
+                       class="form-control form-control-lg"
+                       placeholder="ejemplo@correo.com"
+                       required
+                       autocomplete="email">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="loginPassword" class="form-label fw-semibold">Contraseña</label>
+              <div class="input-group">
+                <span class="input-group-text" aria-hidden="true"><i class="bi bi-lock"></i></span>
+                <input type="password"
+                       id="loginPassword"
+                       name="password"
+                       class="form-control form-control-lg"
+                       placeholder="Ingrese su contraseña"
+                       required
+                       autocomplete="current-password"
+                       minlength="4">
+                <button type="button"
+                        id="passwordToggle"
+                        class="input-group-text"
+                        aria-label="Mostrar u ocultar contraseña">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit"
+                    id="loginSubmit"
+                    class="btn btn-primary btn-lg w-100 btn-login">
+              <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar sesión
+            </button>
+          </form>
+
+          <p class="mt-4 text-center">
+            ¿No tienes cuenta?
+            <a href="{% url 'accounts:register' %}">Regístrate</a>
+          </p>
+
+          <p class="text-center text-muted mt-3 mb-0 small">
+            © {% now "Y" %} Sistema de Gestión de Notas
+          </p>
+        </div>
+      </div>
+
+    </div>
   </div>
-</div>
-{% endblock %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="{% static 'accounts/js/api-client.js' %}"></script>
+  <script src="{% static 'accounts/js/auth-service.js' %}"></script>
+  <script src="{% static 'accounts/js/login.js' %}"></script>
+</body>
+</html>
