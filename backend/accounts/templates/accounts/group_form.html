@@ -1,0 +1,45 @@
+{% extends "admin/base_admin.html" %}
+{% load static %}
+
+{% block title %}
+{% if object %}Editar{% else %}Nuevo{% endif %} Rol
+{% endblock %}
+
+{% block page_title %}
+{% if object %}Editar{% else %}Nuevo{% endif %} Rol
+{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm" style="max-width:750px">
+  <div class="card-body p-4">
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">{{ form.name.label }}</label>
+        {{ form.name }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">{{ form.permissions.label }}</label>
+        <div class="small text-muted mb-2">
+          Seleccione uno o más permisos.
+        </div>
+        {{ form.permissions }}
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-lg"></i> Guardar
+        </button>
+
+        <a href="{% url 'accounts:group_list' %}" class="btn btn-outline-secondary">
+          Cancelar
+        </a>
+      </div>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

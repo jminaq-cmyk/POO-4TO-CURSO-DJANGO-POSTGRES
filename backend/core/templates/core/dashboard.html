@@ -1,23 +1,36 @@
-{% extends "base.html" %}
+{% extends "admin/base_admin.html" %}
+
 {% block title %}Dashboard{% endblock %}
+{% block page_title %}Mis notas{% endblock %}
+{% block page_subtitle %}Panel principal del sistema{% endblock %}
+
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
-  <h2>Mis notas</h2>
-  <a href="{% url 'core:note_create' %}" class="btn btn-success">+ Nueva nota</a>
+  <h2 class="h4 mb-0">
+    <i class="bi bi-journal-text me-2"></i>Mis notas
+  </h2>
+  <a href="{% url 'core:note_create' %}" class="btn btn-success">
+    <i class="bi bi-plus-circle me-1"></i>Nueva nota
+  </a>
 </div>
 
 {% if notes %}
   <div class="row">
     {% for note in notes %}
       <div class="col-md-4 mb-3">
-        <div class="card">
+        <div class="card border-0 shadow-sm h-100">
           <div class="card-body">
             <h5 class="card-title">{{ note.title }}</h5>
             <p class="card-text">{{ note.body|linebreaksbr }}</p>
-            <p class="text-muted small">{{ note.created_at|date:"d/m/Y H:i" }}</p>
+            <p class="text-muted small">
+              <i class="bi bi-calendar me-1"></i>{{ note.created_at|date:"d/m/Y H:i" }}
+            </p>
+
             <form method="post" action="{% url 'core:note_delete' note.pk %}" style="display:inline">
               {% csrf_token %}
-              <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+              <button type="submit" class="btn btn-sm btn-danger">
+                <i class="bi bi-trash me-1"></i>Eliminar
+              </button>
             </form>
           </div>
         </div>
@@ -25,6 +38,8 @@
     {% endfor %}
   </div>
 {% else %}
-  <div class="alert alert-info">No tienes notas aún. ¡Crea tu primera nota!</div>
+  <div class="alert alert-info">
+    No tienes notas aún. ¡Crea tu primera nota!
+  </div>
 {% endif %}
 {% endblock %}

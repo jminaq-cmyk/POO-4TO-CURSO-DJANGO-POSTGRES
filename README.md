@@ -2,7 +2,7 @@
 
 ## Integrante
 
-- Geovanna Mailyn Gracia Quiñónez
+- Jean Pierre Mina Quintero
 
 ## Carrera
 
